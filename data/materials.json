@@ -1,0 +1,46 @@
+{
+  "description": "Optical materials with refractive index n_d (587.56 nm) and Abbe dispersion number V_d. Dispersion at other wavelengths uses Cauchy's equation fitted to n_d and V_d.",
+  "referenceWavelengthNm": 587.56,
+  "materials": [
+    {
+      "id": "air",
+      "name": "Air",
+      "n": 1.000293,
+      "abbe": null,
+      "color": "#9fb3d9",
+      "note": "Reference medium; dispersion is negligible."
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "n": 1.333,
+      "abbe": 55.8,
+      "color": "#38bdf8",
+      "note": "Pure water at 20 °C."
+    },
+    {
+      "id": "crown-glass",
+      "name": "Crown Glass",
+      "n": 1.5168,
+      "abbe": 64.17,
+      "color": "#a5f3fc",
+      "note": "Borosilicate crown (BK7); low dispersion, used for lenses."
+    },
+    {
+      "id": "flint-glass",
+      "name": "Flint Glass",
+      "n": 1.62,
+      "abbe": 36.37,
+      "color": "#c4b5fd",
+      "note": "Dense flint (F2); higher dispersion, used for prisms and achromats."
+    },
+    {
+      "id": "diamond",
+      "name": "Diamond",
+      "n": 2.417,
+      "abbe": 55.3,
+      "color": "#f0abfc",
+      "note": "Very high index, small critical angle (about 24.4°), strong brilliance."
+    }
+  ]
+}

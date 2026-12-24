@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Wave & Optics Playground",
+    "slug": "wave-optics-lab",
+    "version": "1.0.0",
+    "description": "Interactive 2D ray-optics and wave-interference playground with optical presets, a Snell's law and focal-length calculator, and a refractive-index explorer. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#070b14"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.waveopticslab"
+    },
+    "android": {
+      "package": "com.clayfolks.waveopticslab",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#070b14"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}

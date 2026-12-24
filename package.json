@@ -1,0 +1,21 @@
+{
+  "name": "wave-optics-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 2D ray-optics and wave-interference physics playground with lenses, mirrors, prisms, dispersion, REST API, JSON data, and React Native app.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://clayfolks.github.io/wave-optics-lab/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/wave-optics-lab.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js",
+    "sync": "node scripts/sync-data.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  }
+}

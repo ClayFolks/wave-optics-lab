@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Made by Farbod Yekta. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wave &amp; Optics Playground</title>
+  <meta name="description" content="Interactive 2D ray-optics bench and wave-interference lab with lenses, mirrors, prisms, dispersion, and double-slit fringes.">
+  <meta name="theme-color" content="#070b14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" class="brand-icon" width="40" height="40">
+      <div>
+        <h1>Wave &amp; Optics Playground</h1>
+        <p class="tagline">Ray tracing with Snell's law, Fresnel reflections &amp; dispersion · Double-slit interference</p>
+      </div>
+    </div>
+    <nav class="mode-tabs" role="tablist" aria-label="Lab mode">
+      <button class="mode-tab active" id="tab-rays" role="tab" aria-selected="true" data-mode="rays">Ray Optics Bench</button>
+      <button class="mode-tab" id="tab-waves" role="tab" aria-selected="false" data-mode="waves">Wave Interference Lab</button>
+    </nav>
+  </header>
+
+  <section class="preset-bar" aria-label="Preset experiments">
+    <span class="preset-label">Experiments</span>
+    <div class="preset-chips" id="preset-chips"></div>
+  </section>
+
+  <main class="layout">
+    <section class="stage panel">
+      <div class="stage-head">
+        <div>
+          <h2 id="stage-title">Converging Lens Focus</h2>
+          <p id="stage-summary" class="muted"></p>
+        </div>
+        <div class="stage-tools">
+          <button class="btn small ghost" id="btn-export" title="Download the current bench as JSON">Export JSON</button>
+          <button class="btn small ghost" id="btn-import" title="Load a bench JSON file">Import JSON</button>
+          <input type="file" id="file-import" accept="application/json,.json" hidden>
+        </div>
+        <div class="stage-tools" id="ray-tools">
+          <button class="btn small" id="btn-pause" aria-pressed="false">Pause flow</button>
+          <button class="btn small" id="btn-reset">Reset bench</button>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="canvas" aria-label="Optics simulation canvas"></canvas>
+        <div class="canvas-hint" id="canvas-hint">Drag elements or the laser to move them · Click an element to edit it</div>
+      </div>
+      <div class="readout" id="readout" aria-live="polite"></div>
+    </section>
+
+    <aside class="controls">
+      <!-- Ray optics controls -->
+      <section class="panel ctrl" id="panel-rays">
+        <h3>Light Source</h3>
+        <div class="seg" role="group" aria-label="Beam type">
+          <button class="seg-btn active" data-beam="parallel">Parallel beam</button>
+          <button class="seg-btn" data-beam="point">Point source</button>
+        </div>
+        <label class="row"><span>Rays <output id="out-rays">7</output></span>
+          <input type="range" id="in-rays" min="1" max="15" step="1" value="7"></label>
+        <label class="row" id="row-beam"><span>Beam width <output id="out-beam">180</output></span>
+          <input type="range" id="in-beam" min="0" max="320" step="2" value="180"></label>
+        <label class="row hidden" id="row-spread"><span>Fan spread <output id="out-spread">30</output>°</span>
+          <input type="range" id="in-spread" min="0" max="120" step="1" value="30"></label>
+        <label class="row"><span>Source angle <output id="out-angle">0</output>°</span>
+          <input type="range" id="in-angle" min="-60" max="60" step="1" value="0"></label>
+        <label class="row"><span>Wavelength <output id="out-wl">532 nm</output></span>
+          <input type="range" id="in-wl" class="spectrum" min="400" max="700" step="1" value="532"></label>
+        <div class="swatches" id="wl-swatches" aria-label="Laser colours"></div>
+        <label class="check"><input type="checkbox" id="in-white"> <span>White light (spectral dispersion)</span></label>
+        <label class="check"><input type="checkbox" id="in-refl" checked> <span>Show Fresnel reflections</span></label>
+        <label class="row"><span>Surrounding medium</span>
+          <select id="in-ambient"></select></label>
+      </section>
+
+      <section class="panel ctrl" id="panel-elements">
+        <h3>Optical Elements</h3>
+        <div class="palette" id="palette"></div>
+        <div class="inspector" id="inspector">
+          <p class="muted">Select an element on the bench to edit it.</p>
+        </div>
+      </section>
+
+      <!-- Wave controls -->
+      <section class="panel ctrl hidden" id="panel-waves">
+        <h3>Wave Controls</h3>
+        <label class="row"><span>Wavelength <output id="out-wwl">532 nm</output></span>
+          <input type="range" id="in-wwl" class="spectrum" min="400" max="700" step="1" value="532"></label>
+        <label class="row"><span>Slit separation <output id="out-sep">120 µm</output></span>
+          <input type="range" id="in-sep" min="40" max="300" step="1" value="120"></label>
+        <label class="row"><span>Phase offset <output id="out-phase">0</output>°</span>
+          <input type="range" id="in-phase" min="-180" max="180" step="1" value="0"></label>
+        <label class="row"><span>Screen distance <output id="out-dist">1000 mm</output></span>
+          <input type="range" id="in-dist" min="300" max="3000" step="10" value="1000"></label>
+        <label class="row"><span>Slit width (diffraction envelope) <output id="out-slitw">off</output></span>
+          <input type="range" id="in-slitw" min="0" max="80" step="1" value="0"></label>
+        <label class="check"><input type="checkbox" id="in-animate" checked> <span>Animate wavefronts</span></label>
+        <div class="btn-row">
+          <button class="btn small" id="btn-wave-reset">Reset waves</button>
+        </div>
+      </section>
+
+      <section class="panel ctrl hidden" id="panel-fringes">
+        <h3>Fringe Analysis</h3>
+        <dl class="kv" id="fringe-kv"></dl>
+        <p class="formula">Fringe spacing Δy = λL ⁄ d &nbsp;·&nbsp; bright fringes where d·sin θ = mλ</p>
+      </section>
+
+      <section class="panel ctrl" id="panel-materials">
+        <h3>Materials</h3>
+        <div class="mat-table" id="mat-table"></div>
+        <p class="formula">n(λ) from Cauchy's equation using n<sub>d</sub> and the Abbe number V<sub>d</sub>.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Copyright (c) 2026 ClayFolks</span>
+    <span class="muted">Runs offline · JSON bench export · Educational simulation</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

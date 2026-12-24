@@ -1,0 +1,221 @@
+{
+  "description": "Optical bench experiments for the Wave & Optics Playground. Coordinates are bench units on a 1000 x 620 bench.",
+  "bench": {
+    "width": 1000,
+    "height": 620
+  },
+  "presets": [
+    {
+      "id": "converging-lens-focus",
+      "name": "Converging Lens Focus",
+      "mode": "rays",
+      "summary": "Parallel rays pass through a convex lens and meet at the focal point, one focal length behind the lens.",
+      "bench": {
+        "ambient": "air",
+        "whiteLight": false,
+        "showReflections": true,
+        "source": {
+          "x": 50,
+          "y": 310,
+          "angle": 0,
+          "mode": "parallel",
+          "rayCount": 7,
+          "beamWidth": 180,
+          "spread": 30,
+          "wavelengthNm": 532
+        },
+        "elements": [
+          {
+            "id": "lens-1",
+            "type": "converging-lens",
+            "x": 440,
+            "y": 310,
+            "rotation": 0,
+            "height": 270,
+            "focalLength": 230,
+            "material": "crown-glass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prism-rainbow-dispersion",
+      "name": "Prism Rainbow Dispersion",
+      "mode": "rays",
+      "summary": "A narrow beam of white light enters a flint-glass prism; shorter blue and violet wavelengths bend more than red, splitting the beam into a rainbow.",
+      "bench": {
+        "ambient": "air",
+        "whiteLight": true,
+        "showReflections": false,
+        "source": {
+          "x": 40,
+          "y": 560,
+          "angle": -30,
+          "mode": "parallel",
+          "rayCount": 2,
+          "beamWidth": 14,
+          "spread": 30,
+          "wavelengthNm": 550
+        },
+        "elements": [
+          {
+            "id": "prism-1",
+            "type": "prism",
+            "shape": "equilateral",
+            "x": 560,
+            "y": 330,
+            "rotation": 340,
+            "size": 250,
+            "material": "flint-glass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "total-internal-reflection",
+      "name": "Total Internal Reflection",
+      "mode": "rays",
+      "summary": "Light enters a right-angle crown-glass prism and hits the hypotenuse at 45\u00b0, above the 41.3\u00b0 critical angle, so it reflects completely.",
+      "bench": {
+        "ambient": "air",
+        "whiteLight": false,
+        "showReflections": true,
+        "source": {
+          "x": 50,
+          "y": 262,
+          "angle": 0,
+          "mode": "parallel",
+          "rayCount": 3,
+          "beamWidth": 60,
+          "spread": 30,
+          "wavelengthNm": 633
+        },
+        "elements": [
+          {
+            "id": "prism-tir",
+            "type": "prism",
+            "shape": "right-angle",
+            "x": 540,
+            "y": 320,
+            "rotation": 0,
+            "size": 240,
+            "material": "crown-glass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "concave-mirror",
+      "name": "Concave Mirror",
+      "mode": "rays",
+      "summary": "Parallel rays reflect from a concave mirror and converge at its focal point, halfway to the centre of curvature.",
+      "bench": {
+        "ambient": "air",
+        "whiteLight": false,
+        "showReflections": true,
+        "source": {
+          "x": 50,
+          "y": 310,
+          "angle": 0,
+          "mode": "parallel",
+          "rayCount": 7,
+          "beamWidth": 180,
+          "spread": 30,
+          "wavelengthNm": 589
+        },
+        "elements": [
+          {
+            "id": "mirror-1",
+            "type": "curved-mirror",
+            "x": 820,
+            "y": 310,
+            "rotation": 0,
+            "length": 250,
+            "radius": 440,
+            "concave": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "double-slit-interference",
+      "name": "Double-Slit Interference",
+      "mode": "waves",
+      "summary": "Two coherent slits emit circular waves that overlap, forming bright and dark interference fringes on the detector screen.",
+      "wave": {
+        "wavelengthNm": 532,
+        "slitSeparationUm": 120,
+        "phaseOffsetDeg": 0,
+        "screenDistanceMm": 1000,
+        "slitWidthUm": 0,
+        "animate": true
+      }
+    },
+    {
+      "id": "diverging-lens-spread",
+      "name": "Diverging Lens Spread",
+      "mode": "rays",
+      "summary": "A concave lens spreads parallel rays apart as if they came from a virtual focal point in front of the lens.",
+      "bench": {
+        "ambient": "air",
+        "whiteLight": false,
+        "showReflections": true,
+        "source": {
+          "x": 50,
+          "y": 310,
+          "angle": 0,
+          "mode": "parallel",
+          "rayCount": 7,
+          "beamWidth": 150,
+          "spread": 30,
+          "wavelengthNm": 488
+        },
+        "elements": [
+          {
+            "id": "lens-2",
+            "type": "diverging-lens",
+            "x": 460,
+            "y": 310,
+            "rotation": 0,
+            "height": 250,
+            "focalLength": 200,
+            "material": "crown-glass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "glass-block-shift",
+      "name": "Glass Block Shift",
+      "mode": "rays",
+      "summary": "Rays entering a rectangular glass block at an angle shift sideways but leave parallel to their original direction.",
+      "bench": {
+        "ambient": "air",
+        "whiteLight": false,
+        "showReflections": true,
+        "source": {
+          "x": 50,
+          "y": 170,
+          "angle": 15,
+          "mode": "parallel",
+          "rayCount": 3,
+          "beamWidth": 40,
+          "spread": 30,
+          "wavelengthNm": 589
+        },
+        "elements": [
+          {
+            "id": "block-1",
+            "type": "glass-block",
+            "x": 520,
+            "y": 310,
+            "rotation": 0,
+            "width": 180,
+            "height": 340,
+            "material": "crown-glass"
+          }
+        ]
+      }
+    }
+  ]
+}

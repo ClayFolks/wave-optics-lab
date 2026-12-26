@@ -1,6 +1,6 @@
 // Made by Farbod Yekta.
 // Offline cache for the Wave & Optics Playground PWA.
-const VERSION = "wave-optics-lab-v2";
+const VERSION = "wave-optics-lab-v3";
 const ASSETS = [
   "./",
   "index.html",

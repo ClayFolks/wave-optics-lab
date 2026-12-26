@@ -96,6 +96,16 @@ npm install
 npm start
 ```
 
+## Free vs. Pro
+
+Wave & Optics Lab is free for its core features (about 25% of the features). Pro unlocks the rest with a ClayFolks license key.
+
+- [$4.99 Wave & Optics Lab Pro License](https://payhip.com/b/neXRg)
+- [$24.99 ClayFolks Bundle 2 (10 New Apps)](https://payhip.com/b/SZ2GI)
+- [$29.99 ClayFolks All-Access Pass](https://payhip.com/b/DQT94)
+
+To activate, click **Unlock Pro** in the app and paste the license key from your Payhip download. The key is checked on your device, and Pro stays unlocked in that browser until you click **Clear / Lock**.
+
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details. Copyright (c) 2026 ClayFolks.

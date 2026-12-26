@@ -42,6 +42,38 @@ const TYPE_NAMES = {
 };
 const LASER_COLORS = [450, 488, 532, 589, 633, 670];
 
+// ---------- ClayFolks Pro gate ----------
+let pro = null;
+const FREE_PRESETS = ["converging-lens-focus", "diverging-lens-spread"];
+const FREE_ELEMENTS = ["converging-lens", "diverging-lens"];
+function isPro() { return Boolean(pro && pro.isUnlocked()); }
+function needPro(name) { return pro ? pro.requirePro(name) : false; }
+function applyProGating() {
+  const locked = !isPro();
+  const G = window.ClayFolksGate;
+  if (!G) return;
+  G.markTab($("tab-waves"), locked);
+  for (const chip of document.querySelectorAll("#preset-chips .chip")) {
+    const l = locked && !FREE_PRESETS.includes(chip.dataset.id);
+    G.markTab(chip, l);
+    chip.classList.toggle("cf-locked-item", l);
+  }
+  for (const b of document.querySelectorAll("#palette .pal-btn")) {
+    const l = locked && !FREE_ELEMENTS.includes(b.dataset.type);
+    G.markTab(b, l);
+    b.classList.toggle("cf-locked-item", l);
+  }
+  const white = $("in-white").closest("label");
+  G.markTab(white, locked);
+  G.markTab($("btn-export"), locked);
+  G.markTab($("btn-import"), locked);
+  G.markTab(document.querySelector("#panel-materials h3"), locked);
+  if (locked) G.overlay($("panel-materials"), "Materials & Dispersion Data", "See refractive index and Abbe number for every glass, water and diamond with Pro.");
+  else G.removeOverlay($("panel-materials"));
+  if (locked && state.mode === "waves") setMode("rays");
+  if (locked && state.bench && state.bench.whiteLight) { state.bench.whiteLight = false; $("in-white").checked = false; state.dirty = true; }
+}
+
 const state = {
   mode: "rays",
   presetId: null,
@@ -108,6 +140,7 @@ function materialName(id) {
 
 // ----------------------------------------------------------------- presets ---
 function applyPreset(preset, pushUrl = true) {
+  if (!isPro() && !FREE_PRESETS.includes(preset.id)) { needPro("The " + preset.name + " experiment"); return; }
   state.presetId = preset.id;
   state.mode = preset.mode === "waves" ? "waves" : "rays";
   if (preset.bench) state.bench = normalizeBench(clone(preset.bench));
@@ -126,6 +159,7 @@ function applyPreset(preset, pushUrl = true) {
 }
 
 function setMode(mode, updateTitle = true) {
+  if (mode === "waves" && !isPro()) { needPro("Wave Interference Lab"); return; }
   state.mode = mode;
   const rays = mode === "rays";
   $("tab-rays").classList.toggle("active", rays);
@@ -226,6 +260,7 @@ function renderPalette() {
 }
 
 function addElement(type) {
+  if (!isPro() && !FREE_ELEMENTS.includes(type)) { needPro(TYPE_NAMES[type] || "This optical element"); return; }
   const n = state.bench.elements.length;
   const base = { id: "el-" + Date.now().toString(36), type, x: 520 + (n % 3) * 40, y: 310, rotation: 0 };
   if (type === "converging-lens" || type === "diverging-lens") Object.assign(base, { height: 250, focalLength: 200, material: "crown-glass" });
@@ -278,7 +313,10 @@ function bindControls() {
   on("in-spread", "input", (e) => { src().spread = +e.target.value; syncControls(); state.dirty = true; });
   on("in-angle", "input", (e) => { src().angle = +e.target.value; markCustom(); syncControls(); state.dirty = true; });
   on("in-wl", "input", (e) => { src().wavelengthNm = +e.target.value; syncControls(); state.dirty = true; });
-  on("in-white", "change", (e) => { state.bench.whiteLight = e.target.checked; syncControls(); state.dirty = true; });
+  on("in-white", "change", (e) => {
+    if (!isPro() && e.target.checked) { e.target.checked = false; needPro("White light spectral dispersion"); return; }
+    state.bench.whiteLight = e.target.checked; syncControls(); state.dirty = true;
+  });
   on("in-refl", "change", (e) => { state.bench.showReflections = e.target.checked; state.dirty = true; });
   on("in-ambient", "change", (e) => { state.bench.ambient = e.target.value; state.dirty = true; });
   document.querySelectorAll(".seg-btn").forEach((btn) => btn.addEventListener("click", () => {
@@ -399,6 +437,7 @@ function renderInspector() {
 
 // --------------------------------------------------------- export/import ---
 function exportBench() {
+  if (!isPro()) { needPro("Export JSON"); return; }
   const payload = {
     format: "wave-optics-lab-bench",
     version: 1,
@@ -419,6 +458,7 @@ function exportBench() {
 }
 
 async function importBench(e) {
+  if (!isPro()) { needPro("Import JSON"); e.target.value = ""; return; }
   const file = e.target.files && e.target.files[0];
   if (!file) return;
   try {
@@ -1282,12 +1322,26 @@ async function init() {
   renderPalette();
   renderPresetChips();
   bindControls();
+  if (window.ClayFolksPro && window.ClayFolksProConfig) {
+    const cfg = window.ClayFolksProConfig;
+    pro = window.ClayFolksPro.init({
+      app: cfg.slug,
+      buyBundleUrl: cfg.buyBundleUrl,
+      buyAllUrl: cfg.buyAllUrl,
+      mount: ".topbar",
+      freeLabel: "Free Mode",
+      onChange: () => { renderPresetChips(); renderPalette(); applyProGating(); },
+    });
+    if (pro.badge) { pro.badge.style.marginLeft = "auto"; }
+  }
   renderMaterials();
 
   const wanted = new URLSearchParams(location.search).get("preset");
   const initial = state.presets.find((p) => p.id === wanted) || state.presets[0];
-  if (initial) applyPreset(initial, false);
+  if (initial && (isPro() || FREE_PRESETS.includes(initial.id))) applyPreset(initial, false);
+  else if (state.presets[0]) applyPreset(state.presets.find((x) => x.id === FREE_PRESETS[0]) || state.presets[0], false);
   else { syncControls(); }
+  applyProGating();
 
   window.__waveOpticsReady = true;
   window.__waveOpticsState = state;
